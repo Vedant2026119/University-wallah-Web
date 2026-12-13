@@ -1,21 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>University Wallah — RGPV PYQ Revision Planner</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelBloom - Explore Dream Destinations</title>
+  <link rel="stylesheet" href="travel_recommendation.css">
 </head>
-<body class="bg-[#FAF7F2] text-stone-900 antialiased">
-  <div id="root"></div>
+<body>
 
-  <script type="text/babel" src="app.jsx"></script>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="logo">
+      <span>✈️ TravelBloom</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home" onclick="showSection('home')">Home</a></li>
+      <li><a href="#about" onclick="showSection('about')">About Us</a></li>
+      <li><a href="#contact" onclick="showSection('contact')">Contact Us</a></li>
+    </ul>
+    <div class="search-container" id="search-bar">
+      <input type="text" id="conditionInput" placeholder="Enter destination or keyword (e.g., beach, temple, country)">
+      <button id="btnSearch">Search</button>
+      <button id="btnClear">Clear</button>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <div class="hero-wrapper">
+    <!-- Social Media Sidebar -->
+    <div class="social-sidebar">
+      <div class="line"></div>
+      <a href="#" title="Twitter">𝕏</a>
+      <a href="#" title="Facebook">f</a>
+      <a href="#" title="Instagram">📷</a>
+      <a href="#" title="YouTube">▶</a>
+    </div>
+
+    <!-- Home Section -->
+    <section id="home" class="page-section active">
+      <div class="home-content">
+        <h1>EXPLORE<br>DREAM<br>DESTINATION</h1>
+        <p>
+          Discover the incredible heritage, serene beaches, sacred temples, and vibrant cities of India and beyond. 
+          Start your journey with TravelBloom and explore destinations that inspire wonder.
+        </p>
+        <button class="btn-book" onclick="document.getElementById('conditionInput').focus()">BOOK NOW</button>
+      </div>
+      
+      <!-- Search Results Display -->
+      <div id="resultContainer" class="results-grid"></div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="page-section">
+      <div class="about-content">
+        <h1>ABOUT US</h1>
+        <div class="about-box">
+          <p>
+            Welcome to <strong>TravelBloom</strong>! Founded by <strong>Vedant Mishra</strong>, we are a passionate team of 
+            travelers and tech enthusiasts dedicated to helping you explore the finest destinations across India and the globe. 
+            Our mission is to make travel planning effortless, inspiring, and tailored to your interests—whether you seek 
+            tranquil beaches, historic temples, or cultural cities.
+          </p>
+        </div>
+
+        <div class="team-section">
+          <h2>Our Team</h2>
+          <div class="team-cards">
+            <div class="team-card">
+              <h3>Vedant Mishra</h3>
+              <p>Vedant is responsible for overall vision, product development, and strategy.</p>
+              <span class="role-badge">Founder & CEO</span>
+            </div>
+            <div class="team-card">
+              <h3>Aarav Sharma</h3>
+              <p>Aarav leads domestic partnerships and destination curation across India.</p>
+              <span class="role-badge">Team Lead</span>
+            </div>
+            <div class="team-card">
+              <h3>Ananya Verma</h3>
+              <p>Ananya manages customer experience, itineraries, and travel operations.</p>
+              <span class="role-badge">Operations Head</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="page-section">
+      <div class="contact-content">
+        <div class="contact-info">
+          <h1>CONTACT US</h1>
+          <p>Have questions or need personalized travel recommendations? Reach out to Vedant Mishra & the TravelBloom team.</p>
+          <p style="margin-top: 12px; font-size: 0.95rem; color: #b8e8e6;">📍 Bhopal, Madhya Pradesh, India</p>
+        </div>
+        <form id="contactForm" class="contact-form">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Enter your name" required>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Enter your email" required>
+
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" placeholder="Enter your message" required></textarea>
+
+          <button type="submit" class="btn-submit">Submit</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <script src="travel_recommendation.js"></script>
 </body>
 </html>
